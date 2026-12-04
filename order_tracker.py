@@ -66,3 +66,9 @@ for item in inventory:
         found = True
 if not found:
     print("All stock levels look fine.")
+
+# ---------- Order search ----------
+print()
+print("--- Order Search ---")
+print("Search for 'Ava':", find_orders("Ava"))
+print("Search for 'a':", find_orders("a"))
