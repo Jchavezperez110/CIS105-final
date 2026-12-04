@@ -30,7 +30,16 @@ def calculate_order_total(order):
     total = total + total * TAX
     return total
 
-# ---------- Daily totals ----------
+def find_orders(customer):
+    query = customer.strip().lower()
+    if not query:
+        return []
+    matches = []
+    for order in orders:
+        if query in order["customer"].lower():
+            matches.append(order)
+    return matches
+
 # ---------- Daily totals ----------
 grand_total = 0
 for order in orders:
