@@ -21,17 +21,22 @@ inventory = [
     {"item": "French Press",       "stock": 3,  "reorder_at": 5},
 ]
 
-# ---------- Daily totals ----------
-grand_total = 0
-for o in orders:
-    subtotal = o["qty"] * o["price"]
-    if o["member"]:
+def calculate_order_total(order):
+    subtotal = order["qty"] * order["price"]
+    if order["member"]:
         total = subtotal - subtotal * DISCOUNT
     else:
         total = subtotal
     total = total + total * TAX
+    return total
+
+# ---------- Daily totals ----------
+# ---------- Daily totals ----------
+grand_total = 0
+for order in orders:
+    total = calculate_order_total(order)
     grand_total = grand_total + total
-    print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
+    print("Order", order["id"], "-", order["customer"], "- $" + str(round(total, 2)))
 
 print("Grand total: $" + str(round(grand_total, 2)))
 print("Average order: $" + str(round(grand_total / len(orders), 2)))
